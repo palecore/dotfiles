@@ -67,9 +67,7 @@ local caveman_slash_command = {
 		end
 		chat:add_context(
 			{ role = "system", content = caveman_prompt },
-			"caveman",
-			id,
-			{ visible = true, context_opts = { visible = true } }
+			{ id = id, source = "caveman", visible = true, context_opts = { visible = true } }
 		)
 	end,
 	opts = {
