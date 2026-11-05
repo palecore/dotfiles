@@ -362,6 +362,9 @@ return {
 						},
 					},
 				},
+				opts = {
+					log_level = vim.log.levels.WARN,
+				},
 				skills = {
 					dirs = {
 						"~/.config/codecompanion/skills", -- Personal skills
