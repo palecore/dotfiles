@@ -365,6 +365,13 @@ return {
 				opts = {
 					log_level = vim.log.levels.WARN,
 				},
+				prompt_library = {
+					markdown = {
+						dirs = {
+							vim.fn.expand("~/.config/codecompanion/prompts"),
+						},
+					},
+				},
 				skills = {
 					dirs = {
 						"~/.config/codecompanion/skills", -- Personal skills
