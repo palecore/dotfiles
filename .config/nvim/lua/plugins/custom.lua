@@ -559,6 +559,8 @@ $o.Flush()
 			vim.keymap.del("n", "grn")
 			vim.keymap.set("n", "grr", "")
 			vim.keymap.del("n", "grr")
+			-- Clear unnecessary default `gx` keymap
+			vim.keymap.del("n", "gx")
 
 			-- Prepare a (L)azy-(R)eload command to reload a plugin:
 			vim.keymap.set("n", "<leader>lr<space>", ":Lazy<space>reload<space>")
