@@ -129,7 +129,7 @@ return {
 	},
 	{
 		"olimorris/codecompanion.nvim",
-		version = "^19.0.0",
+		version = "^20.0.0",
 		cmd = {
 			"CodeCompanion",
 			"CodeCompanionActions",
@@ -220,13 +220,13 @@ return {
 										"ask_questions",
 										"create_file",
 										"delete_file",
+										"edit_file",
 										"fetch_webpage",
 										"file_search",
 										"files",
 										"get_changed_files",
 										"get_diagnostics",
 										"grep_search",
-										"insert_edit_into_file",
 										"read_file",
 										"search_help",
 										"web_search",
