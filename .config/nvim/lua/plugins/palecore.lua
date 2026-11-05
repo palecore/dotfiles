@@ -143,13 +143,32 @@ return {
 			{ "<leader>AA", "<cmd>CodeCompanionActions<cr>", id = "ai_actions" },
 			{
 				"<leader>ai",
-				":CodeCompanion<space>#{chat}<space>#{buffer}<space>",
-				id = "ai_inline",
+				":CodeCompanion<space>",
+				id = "ai_inline_simple",
+				mode = { "n", "v" },
+			},
+			{
+				"<leader>aI",
+				":CodeCompanion<space>#{chat}<space>",
+				id = "ai_inline_advanced1",
+				mode = { "n", "v" },
+			},
+			{
+				"<leader>Ai",
+				":CodeCompanion<space>#{chat}<space>",
+				id = "ai_inline_advanced2",
+				mode = { "n", "v" },
+			},
+			{
+				"<leader>AI",
+				":CodeCompanion<space>#{chat}<space>",
+				id = "ai_inline_advanced3",
 				mode = { "n", "v" },
 			},
 			{ "<leader>ac", ":CodeCompanionCmd<space>", id = "ai_cmd" },
 		},
 		dependencies = {
+			"cairijun/codecompanion-run-bash.nvim", -- sandboxed alternative to @run_command
 			"franco-ruggeri/codecompanion-spinner.nvim",
 			"nvim-lua/plenary.nvim",
 			"nvim-treesitter/nvim-treesitter",
