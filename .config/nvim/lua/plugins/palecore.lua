@@ -293,8 +293,14 @@ return {
 							opts = {
 								approval_mode = "auto",
 							},
+							run_bash = { opts = { judge = true } },
 							run_command = { opts = { judge = true } },
 							groups = {
+								bash = {
+									description = "Running bash scripts in sandboxed mode",
+									system_prompt = "You can run bash scripts in sandboxed mode.",
+									tools = { "run_bash" },
+								},
 								develop = {
 									description = "Custom comprehensive skillset for development",
 									system_prompt = "You have access to the following tools:"
@@ -394,6 +400,23 @@ return {
 					},
 				},
 				extensions = {
+					run_bash = {
+						enabled = true,
+						opts = {
+							sandbox = {
+								backend = "sandlock", -- NOTE: ensure to have `sandlock` utility installed
+								backends = {
+									sandlock = {
+										profile = vim.fs.joinpath(
+											vim.env.XDG_CONFIG_HOME or vim.fn.expand("~/.config"),
+											"sandlock",
+											"codecompanion-run-bash-profile.toml"
+										),
+									},
+								},
+							},
+						},
+					},
 					spinner = {},
 					history = {
 						enabled = true,
