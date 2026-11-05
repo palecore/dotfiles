@@ -268,7 +268,19 @@ return {
 					},
 					chat = {
 						keymaps = {
+							_btw = { modes = { n = "gi" } },
+							clear = { modes = { n = "gxx" } },
+							clear_approvals = { modes = { n = "gxt" } },
+							codeblock = false,
+							copilot_stats = { modes = { n = "gs" } },
+							fold_code = { modes = { n = "zM" } },
+							goto_file_under_cursor = { modes = { n = "gf" } },
 							options = { modes = { n = "g?" } },
+							regenerate = { modes = { n = "gR" } },
+							rules = { modes = { n = "gxr" } },
+							system_prompt = { modes = { n = "gp" } },
+							yank_code = false,
+							yolo_mode = { modes = { n = "gm" } }, -- "mode"
 						},
 						adapter = {
 							name = "copilot",
@@ -386,8 +398,19 @@ return {
 					history = {
 						enabled = true,
 						opts = {
+							keymap = "ghh",
+							save_chat_keymap = "gcc",
+							picker_keymaps = {
+								rename = { i = "<c-r>" },
+								delete = { i = "<c-d>" },
+								duplicate = { i = "<c-y>" },
+							},
 							delete_on_clearing_chat = true,
 							dir_to_save = vim.fn.stdpath("data") .. "/codecompanion-history",
+							summary = {
+								create_summary = "gcs",
+								browse_summaries_keymap = "ghs",
+							},
 							title_generation_opts = {
 								-- use lightweight model to avoid exhausting premium interactions:
 								adapter = "copilot",
