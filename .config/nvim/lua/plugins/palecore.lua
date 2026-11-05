@@ -278,6 +278,10 @@ return {
 							caveman = caveman_slash_command,
 						},
 						tools = {
+							opts = {
+								approval_mode = "auto",
+							},
+							run_command = { opts = { judge = true } },
 							groups = {
 								develop = {
 									description = "Custom comprehensive skillset for development",
@@ -345,6 +349,16 @@ return {
 						adapter = {
 							name = "copilot",
 							model = "gpt-6-luna", -- suprisingly cheap
+						},
+					},
+					background = {
+						gates = {
+							judge = {
+								adapter = {
+									name = "copilot",
+									model = "gpt-6-luna", -- suprisingly cheap
+								},
+							},
 						},
 					},
 				},
