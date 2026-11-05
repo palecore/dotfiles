@@ -400,16 +400,28 @@ return {
 						opts = {
 							keymap = "ghh",
 							save_chat_keymap = "gcc",
+							picker = "fzf-lua",
 							picker_keymaps = {
 								rename = { i = "<c-r>" },
 								delete = { i = "<c-d>" },
 								duplicate = { i = "<c-y>" },
 							},
+							continue_last_chat = false,
 							delete_on_clearing_chat = true,
 							dir_to_save = vim.fn.stdpath("data") .. "/codecompanion-history",
+							enable_logging = true,
 							summary = {
 								create_summary = "gcs",
 								browse_summaries_keymap = "ghs",
+								generation_opts = {
+									adapter = "copilot",
+									model = "gpt-6-luna",
+									context_size = 272000, -- max tokens the model supports
+									include_references = true, -- slash command content
+									include_tool_outputs = true,
+									system_prompt = nil, -- string or function
+									format_summary = nil, -- function to format generated summary
+								},
 							},
 							title_generation_opts = {
 								-- use lightweight model to avoid exhausting premium interactions:
