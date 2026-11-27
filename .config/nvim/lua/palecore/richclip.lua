@@ -1,26 +1,38 @@
 local M = {}
 
+---Extract selected text for the given visual mode.
+---@param buf integer
+---@param mode string "v", "V" or "\22" (blockwise is treated charwise)
+---@param start_pos integer[] `getpos()`-style position of selection start
+---@param end_pos integer[] `getpos()`-style position of selection end (cursor)
 ---@return string text
-local function get_text_by_mode()
+function M.extract_selection(buf, mode, start_pos, end_pos)
+	-- Ensure the start position is before the end position:
+	if start_pos[2] > end_pos[2] or (start_pos[2] == end_pos[2] and start_pos[3] > end_pos[3]) then
+		start_pos, end_pos = end_pos, start_pos
+	end
+
+	-- Convert 1-based inclusive positions to 0-based, end-exclusive:
+	local start_row, start_col = start_pos[2] - 1, start_pos[3] - 1
+	local end_row, end_col = end_pos[2] - 1, end_pos[3]
+
+	-- Linewise: whole lines from the first to the last selected one:
+	if mode == "V" then
+		return table.concat(vim.api.nvim_buf_get_lines(buf, start_row, end_row + 1, false), "\n")
+	end
+
+	local lines = vim.api.nvim_buf_get_text(buf, start_row, start_col, end_row, end_col, {})
+	return table.concat(lines, "\n")
+end
+
+---@return string text
+function M.get_text_by_mode()
 	local mode = vim.api.nvim_get_mode().mode
 	local buf = 0
 
 	-- VISUAL MODES: get selection
 	if mode == "v" or mode == "V" or mode == "\22" then
-		local start_pos = vim.fn.getpos("v")
-		local end_pos = vim.fn.getpos(".")
-
-		local start_row, start_col = start_pos[2] - 1, start_pos[3] - 1
-		local end_row, end_col = end_pos[2] - 1, end_pos[3]
-
-		-- Ensure the start position is before the end position:
-		if start_row > end_row or (start_row == end_row and start_col > end_col) then
-			start_row, end_row = end_row, start_row
-			start_col, end_col = end_col, start_col
-		end
-
-		local lines = vim.api.nvim_buf_get_text(buf, start_row, start_col, end_row, end_col, {})
-		return table.concat(lines, "\n")
+		return M.extract_selection(buf, mode, vim.fn.getpos("v"), vim.fn.getpos("."))
 	end
 
 	-- INSERT MODE: get current line
@@ -34,7 +46,7 @@ end
 ---Convert markdown from the current selection/line/buffer to rich text (HTML)
 ---and put it onto the Windows clipboard.
 function M.yank_md_as_rich()
-	local text = get_text_by_mode()
+	local text = M.get_text_by_mode()
 	local chars_count = #text
 	local lines_count = #vim.split(text, "\r?\n", { trimempty = false })
 
