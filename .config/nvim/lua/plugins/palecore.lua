@@ -392,7 +392,7 @@ return {
 					dirs = { -- NOTE: dir later in list takes precedence when skills clash
 						--[[1250]] "~/.claude/skills", -- Global, Claude-Code-specific skills
 						--[[2500]] "~/.agents/skills", -- Global, package-manager-installed skills
-						--[[3750]] "~/.copilot/skills", -- Global, personal, GitHub-Copilot-specific skills
+						--[[3750]] "$COPILOT_HOME/skills", -- Global, personal, GitHub-Copilot-specific skills
 						--[[5000]] "~/.config/codecompanion/skills", -- Global, CodeCompanion-specific skills
 						--[[6250]] ".claude/skills", -- Project-local, Claude-Code-specific project skills
 						--[[7500]] ".github/skills", -- Project-local, GitHub-Copilot-specific skills
