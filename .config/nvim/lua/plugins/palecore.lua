@@ -389,12 +389,14 @@ return {
 					},
 				},
 				skills = {
-					dirs = {
-						"~/.config/codecompanion/skills", -- Personal skills
-						".codecompanion/skills", -- Project skills
-						"~/.claude/skills", -- Claude Code's personal skills
-						".claude/skills", -- Claude Code's project skills
-						".github/skills", -- GitHub Copilot project skills
+					dirs = { -- NOTE: dir later in list takes precedence when skills clash
+						--[[1250]] "~/.claude/skills", -- Global, Claude-Code-specific skills
+						--[[2500]] "~/.agents/skills", -- Global, package-manager-installed skills
+						--[[3750]] "~/.copilot/skills", -- Global, personal, GitHub-Copilot-specific skills
+						--[[5000]] "~/.config/codecompanion/skills", -- Global, CodeCompanion-specific skills
+						--[[6250]] ".claude/skills", -- Project-local, Claude-Code-specific project skills
+						--[[7500]] ".github/skills", -- Project-local, GitHub-Copilot-specific skills
+						--[[8750]] ".codecompanion/skills", -- Project-local, CodeCompanion-specific skills
 					},
 				},
 				extensions = {
