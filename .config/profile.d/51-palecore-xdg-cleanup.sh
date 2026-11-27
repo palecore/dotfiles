@@ -5,6 +5,7 @@
 export CABAL_CONFIG="$XDG_CONFIG_HOME/cabal/config"
 export CABAL_DIR="$XDG_CACHE_HOME/cabal"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export COPILOT_HOME="$XDG_CONFIG_HOME/copilot"
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
 export DOCKER_CONFIG="$XDG_STATE_HOME/docker"
 export GHCUP_USE_XDG_DIRS=true
