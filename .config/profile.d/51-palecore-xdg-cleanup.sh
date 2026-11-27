@@ -1,7 +1,7 @@
 # vim: set ft=sh sw=2 ts=2 noet:
 
 # customize programs to prevent home dir clutter:
-#
+
 export CABAL_CONFIG="$XDG_CONFIG_HOME/cabal/config"
 export CABAL_DIR="$XDG_CACHE_HOME/cabal"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
