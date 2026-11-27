@@ -2,11 +2,24 @@ local M = {}
 
 ---Extract selected text for the given visual mode.
 ---@param buf integer
----@param mode string "v", "V" or "\22" (blockwise is treated charwise)
+---@param mode string "v", "V" or "\22" (blockwise)
 ---@param start_pos integer[] `getpos()`-style position of selection start
 ---@param end_pos integer[] `getpos()`-style position of selection end (cursor)
+---@param opts? { to_eol?: boolean } `to_eol`: blockwise selection extended with `$`
 ---@return string text
-function M.extract_selection(buf, mode, start_pos, end_pos)
+function M.extract_selection(buf, mode, start_pos, end_pos, opts)
+	-- Blockwise: the same column span from every selected line (byte columns):
+	if mode == "\22" then
+		local top, bottom = math.min(start_pos[2], end_pos[2]), math.max(start_pos[2], end_pos[2])
+		local left, right = math.min(start_pos[3], end_pos[3]), math.max(start_pos[3], end_pos[3])
+		local to_eol = opts and opts.to_eol
+		local block = {}
+		for _, line in ipairs(vim.api.nvim_buf_get_lines(buf, top - 1, bottom, false)) do
+			table.insert(block, line:sub(left, (not to_eol) and right or nil))
+		end
+		return table.concat(block, "\n")
+	end
+
 	-- Ensure the start position is before the end position:
 	if start_pos[2] > end_pos[2] or (start_pos[2] == end_pos[2] and start_pos[3] > end_pos[3]) then
 		start_pos, end_pos = end_pos, start_pos
@@ -32,7 +45,14 @@ function M.get_text_by_mode()
 
 	-- VISUAL MODES: get selection
 	if mode == "v" or mode == "V" or mode == "\22" then
-		return M.extract_selection(buf, mode, vim.fn.getpos("v"), vim.fn.getpos("."))
+		local to_eol = vim.fn.winsaveview().curswant == vim.v.maxcol
+		return M.extract_selection(
+			buf,
+			mode,
+			vim.fn.getpos("v"),
+			vim.fn.getpos("."),
+			{ to_eol = to_eol }
+		)
 	end
 
 	-- INSERT MODE: get current line
