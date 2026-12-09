@@ -388,6 +388,20 @@ return {
 						},
 					},
 				},
+				rules = {
+					opts = {
+						chat = {
+							autoload = {"default", "user"},
+						},
+					},
+					user = {
+						description = "User general GitHub Copilot rules",
+						files = {
+							"~/.config/copilot/copilot-instructions.md",
+							"~/.config/copilot/instructions/*.instructions.md",
+						},
+					},
+				},
 				skills = {
 					dirs = { -- NOTE: dir later in list takes precedence when skills clash
 						--[[1250]] "~/.claude/skills", -- Global, Claude-Code-specific skills
