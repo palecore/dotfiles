@@ -479,7 +479,17 @@ return {
 		config = function()
 			require("monokai-nightasty").setup({})
 			require("monokai-nightasty").load()
-			vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#2a2a2a" })
+			--
+			local function isnonblank(x)
+				if not x then return false end
+				if type(x) == "number" then x = tostring(x) end
+				if type(x) ~= "string" then return false end
+				return not not string.find(x, "%S")
+			end
+			-- In tmux not set to xterm-256color, color behaves weirdly, so set some colors explicitly:
+			if isnonblank(vim.env.TMUX) and vim.env.TERM ~= "xterm-256color" then
+				vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#2a2a2a" })
+			end
 		end,
 	},
 }
